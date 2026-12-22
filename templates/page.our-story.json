@@ -100,7 +100,7 @@
             "color": "sun",
             "label": "Over 30 years ago",
             "statement": "The final product worked.",
-            "text": "<p>The result was tested first on us, their kids, and then with patients from the practice, including many children with attention and developmental differences. It worked, so they printed it. The program grew the way small things do, one family telling another. Homeschooling families found it first and passed it around their co-ops. Then came classroom teachers, tutors, speech therapists, grandparents, and parents who had simply run out of other things to try.</p><p>Thirty years later, The Reading Lesson has taught over 200,000 children to read, and the child it was written for runs the company. We’re still a small family business. We still answer our own email. And we still believe a calm page and fifteen patient minutes a day beat every app ever made.</p>",
+            "text": "<p>The result was tested first on us, their kids, and then with patients from the practice, including many children with attention and developmental differences. It worked, so they printed it. The program grew the way small things do, one family telling another. Homeschooling families found it first and passed it around their co-ops. Then came classroom teachers, tutors, speech therapists, grandparents, and parents who had simply run out of other things to try.</p><p>Thirty years later, The Reading Lesson has taught over 200,000 children to read, and Nina, the child it was written for, now runs the company. We’re still a small family business. We still answer our own email. And we still believe a calm page and fifteen patient minutes a day beat every app ever made.</p>",
             "stat": "Written by parents. Proven by families.",
             "stat_caption": "",
             "image": "shopify://shop_images/GUEST_99672d66-4176-4f24-a104-c82e941c72f0.avif",
@@ -126,7 +126,7 @@
             "text": "<p>All our products are lovingly developed by our family for yours. We create, design, and publish all our own products to ensure that our customers get the highest quality educational products available.</p>",
             "image": "shopify://shop_images/family.jpg",
             "show_placeholder": true,
-            "image_caption": "The Reading Lesson's authors and first generation (and second) generation of  Reading Lesson readers.",
+            "image_caption": "The Reading Lesson's authors, with the first and second generations of Reading Lesson readers.",
             "button_label": "Shop the program",
             "button_url": "shopify://collections/all",
             "button_style": "purchase"
