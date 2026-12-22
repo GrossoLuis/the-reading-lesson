@@ -1,0 +1,35 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "free-lesson",
+      "blocks": {
+        "lesson": { "type": "item", "settings": { "title": "The whole first lesson", "text": "<p>Twenty pages, with your part printed on each one. No prep and no teaching experience needed.</p>" } },
+        "writing": { "type": "item", "settings": { "title": "Four handwriting pages", "text": "<p>Your child writes the same letters and words they just learned to read.</p>" } },
+        "certificate": { "type": "item", "settings": { "title": "A first-story certificate", "text": "<p>Fill in their name, put it on the fridge and enjoy the moment.</p>" } }
+      },
+      "block_order": ["lesson", "writing", "certificate"],
+      "settings": {
+        "eyebrow": "Free printable lesson",
+        "heading": "Try Lesson One <em>tonight</em>",
+        "text": "<p>Start with five letters and work up to your child's very first story, one page at a time.</p>",
+        "tags": "newsletter, free-lesson-one",
+        "pdf_url": "https://cdn.shopify.com/s/files/1/0842/7385/6740/files/reading-lesson-one-free-sample.pdf",
+        "image_back": "shopify://shop_images/method-sounds.png",
+        "image_back_alt": "Lesson One page showing the letters c, o, s, a and t beside animal pictures",
+        "image_front": "shopify://shop_images/method-story.png",
+        "image_front_alt": "Lesson One page with a drawing of a cat and the story: cat, a cat, a cat sat",
+        "author_text": "<p>The Reading Lesson was written by a pediatrician and an engineer to teach their own children to read. It's still a family company today.</p>"
+      }
+    }
+  },
+  "order": ["main"]
+}

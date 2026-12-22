@@ -28,7 +28,7 @@
           "type": "trust",
           "settings": {
             "icon": "gift",
-            "text": "Free shipping over $50"
+            "text": "Free shipping over $40"
           }
         },
         "trust_fdpQ8d": {
@@ -52,9 +52,9 @@
         "show_arc": true,
         "heading_end": "",
         "heading_accent": "at home.",
-        "text": "<p>The Reading Lesson takes your child from letters to reading chapter books with just a single book and about 20 minutes spent on lessons a day. &nbsp;At just $29.95 for the full curriculum, <strong>it's the most affordable, effective, and family-friendly program available.</strong></p>",
-        "primary_label": "Reading Collection",
-        "primary_url": "shopify://collections/reading",
+        "text": "<p>Take your child from first letters to real reading with one book and about 15 calm minutes a day. No teaching experience, no prep and no screens. <strong>Spiral bound, $35.95.</strong></p>",
+        "primary_label": "See The Reading Lesson",
+        "primary_url": "shopify://products/the-reading-lesson-spiral-bound",
         "secondary_label": "",
         "secondary_url": "",
         "cover_left": "shopify://shop_images/Cover_e9528ea1-ec0e-4ffd-8332-b7fad86aad8c.webp",
@@ -97,7 +97,7 @@
             "image": "shopify://shop_images/reader-3.jpg",
             "tag": "",
             "color": "grape",
-            "caption": "Best for children ages 3 to 7. Start as soon as your child knows a few letters.",
+            "caption": "Best for children ages 3 to 8. Start as soon as your child knows a few letters.",
             "link": ""
           }
         },
@@ -133,7 +133,7 @@
       "settings": {
         "eyebrow": "Reading together",
         "heading": "Real readers!",
-        "text": "<p>From the very first lesson, children read a short story on their own. Twenty simple lessons later, they're reading with confidence, and often ahead of their grade.</p>",
+        "text": "<p>From the very first lesson, children read a short story on their own. Lesson by lesson, at your child's own pace, those first words grow into real reading.</p>",
         "primary_label": "Start reading together",
         "primary_url": "shopify://collections/all",
         "secondary_label": "",
@@ -230,7 +230,7 @@
         "featured_PXe8gt": {
           "type": "featured",
           "settings": {
-            "quote": "<p>“We’d tried another popular reading program first. My daughter would grimace and beg me to do anything else. With The Reading Lesson, we got past the first lessons <em>‘without tears and complaints’</em> — and it delivered results.”</p>",
+            "quote": "<p>One homeschool reviewer had already tried another popular reading program, and her daughter would grimace and beg to do anything else. With The Reading Lesson, they got past the first lessons <em>‘without tears and complaints’</em>, and it delivered results.</p>",
             "source": "<p><strong>Paraphrased from a NextGen Homeschool curriculum review.</strong> Families arriving after a first attempt that didn’t take is the most common story we hear.</p>"
           }
         },
@@ -316,7 +316,7 @@
         "featured_speed": 5,
         "featured_label": "Featured reviews",
         "families_eyebrow": "From families like yours",
-        "families_heading": "What parents say after Lesson 20",
+        "families_heading": "What parents say",
         "link_label": "Read thousands of parent reviews on Amazon",
         "link_url": "",
         "surface": "paper"
@@ -349,7 +349,7 @@
             "product": "",
             "step_label": "Alongside it",
             "title": "Handwriting companions",
-            "text": "<p>Writing what they're reading builds the memory. Practice pages that follow the lessons. The Writing Lesson follows along with the Reading Lesson to build skills.</p>",
+            "text": "<p>Writing what they're reading builds the memory. Practice pages that follow the lessons. Teach Me Handwriting follows The Reading Lesson, lesson by lesson.</p>",
             "link": "",
             "link_label": "Explore"
           }
@@ -379,7 +379,7 @@
       "settings": {
         "eyebrow": "The rest of the shelf",
         "heading": "What families <em>do next</em>",
-        "text": "<p>Same method, same calm pages, one skill at a time. Every title is available here in print or as a full-color ebook, shipped and delivered direct from our family.</p>",
+        "text": "<p>Same method, same calm pages, one skill at a time. Books come in print, as printable PDFs, or both, direct from our family.</p>",
         "show_count": true,
         "button_label": "View all books",
         "button_url": "",

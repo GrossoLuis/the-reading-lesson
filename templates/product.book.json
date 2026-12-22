@@ -100,7 +100,7 @@
         "featured_PXe8gt": {
           "type": "featured",
           "settings": {
-            "quote": "<p>“We’d tried another popular reading program first. My daughter would grimace and beg me to do anything else. With The Reading Lesson, we got past the first lessons <em>‘without tears and complaints’</em> — and it delivered results.”</p>",
+            "quote": "<p>One homeschool reviewer had already tried another popular reading program, and her daughter would grimace and beg to do anything else. With The Reading Lesson, they got past the first lessons <em>‘without tears and complaints’</em>, and it delivered results.</p>",
             "source": "<p><strong>Paraphrased from a NextGen Homeschool curriculum review.</strong> Families arriving after a first attempt that didn’t take is the most common story we hear.</p>"
           }
         },
@@ -186,7 +186,7 @@
         "featured_speed": 3,
         "featured_label": "Featured reviews",
         "families_eyebrow": "From families like yours",
-        "families_heading": "What parents say after Lesson 20",
+        "families_heading": "What parents say",
         "link_label": "Read thousands of parent reviews on Amazon",
         "link_url": "",
         "surface": "paper"

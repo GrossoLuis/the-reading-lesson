@@ -1,0 +1,164 @@
+{%- comment -%}
+  Free lesson sign-up: headline, email form and sample pages, then what is inside.
+  Uses the Shopify customer form. Sign-ups accept marketing and carry the tags below.
+  After sign-up, the download button shows when a PDF link is set.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign form_id = 'FreeLesson-' | append: section.id
+-%}
+<section class="free-lesson" aria-labelledby="FreeLessonHeading-{{ section.id }}">
+  <div class="free-lesson__top">
+    <div class="free-lesson__copy">
+      {%- if s.eyebrow != blank -%}
+        <p class="free-lesson__eyebrow">{{ s.eyebrow }}</p>
+      {%- endif -%}
+      <h1 class="free-lesson__heading" id="FreeLessonHeading-{{ section.id }}">{{ s.heading }}</h1>
+      {%- if s.text != blank -%}
+        <div class="free-lesson__lead">{{ s.text }}</div>
+      {%- endif -%}
+
+      {%- form 'customer', id: form_id, class: 'free-lesson__form' -%}
+        <input type="hidden" name="contact[tags]" value="{{ s.tags | escape }}">
+        <input type="hidden" name="contact[accepts_marketing]" value="true">
+        {%- if form.posted_successfully? -%}
+          <div class="free-lesson__success" role="status">
+            <h2>{{ s.success_heading }}</h2>
+            <div>{{ s.success_text }}</div>
+            {%- if s.pdf_url != blank -%}
+              <a class="brand-button brand-button--primary" href="{{ s.pdf_url }}" target="_blank" rel="noopener">
+                <span>{{ s.download_label }}</span>
+              </a>
+            {%- endif -%}
+          </div>
+        {%- else -%}
+          <label class="free-lesson__label" for="{{ form_id }}-email">{{ s.email_label }}</label>
+          <div class="free-lesson__row">
+            <input
+              class="free-lesson__input"
+              id="{{ form_id }}-email"
+              type="email"
+              name="contact[email]"
+              autocomplete="email"
+              autocapitalize="off"
+              spellcheck="false"
+              required
+              value="{{ form.email | escape }}"
+              aria-describedby="{{ form_id }}-note{% if form.errors %} {{ form_id }}-error{% endif %}"
+              {% if form.errors %}aria-invalid="true"{% endif %}
+            >
+            <button type="submit" class="brand-button brand-button--primary"><span>{{ s.button_label }}</span></button>
+          </div>
+          {%- if form.errors -%}
+            <div class="free-lesson__error" id="{{ form_id }}-error" role="alert">{{ form.errors | default_errors }}</div>
+          {%- endif -%}
+          <p class="free-lesson__note" id="{{ form_id }}-note">{{ s.note }}</p>
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+
+    <div class="free-lesson__pages">
+      {%- if s.image_back != blank -%}
+        {{ s.image_back | image_url: width: 900 | image_tag: class: 'free-lesson__page free-lesson__page--back', sizes: '(min-width: 900px) 24vw, 46vw', alt: s.image_back_alt, loading: 'eager' }}
+      {%- endif -%}
+      {%- if s.image_front != blank -%}
+        {{ s.image_front | image_url: width: 900 | image_tag: class: 'free-lesson__page free-lesson__page--front', sizes: '(min-width: 900px) 24vw, 46vw', alt: s.image_front_alt, loading: 'eager' }}
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- if section.blocks.size > 0 -%}
+    <div class="free-lesson__inside">
+      <h2 class="free-lesson__subheading">{{ s.inside_heading }}</h2>
+      <ul class="free-lesson__list" role="list">
+        {%- for block in section.blocks -%}
+          <li class="free-lesson__item" {{ block.shopify_attributes }}>
+            <h3>{{ block.settings.title }}</h3>
+            <div>{{ block.settings.text }}</div>
+          </li>
+        {%- endfor -%}
+      </ul>
+      {%- if s.author_text != blank -%}
+        <div class="free-lesson__author">{{ s.author_text }}</div>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</section>
+
+<style>
+  .free-lesson { max-width: 1360px; margin-inline: auto; padding: clamp(1.5rem, 4vw, 4rem) clamp(1rem, 3vw, 2.5rem) clamp(3rem, 6vw, 5rem); color: var(--color-ink); }
+  .free-lesson__top { display: grid; gap: var(--space-7); align-items: center; }
+  .free-lesson__eyebrow { margin: 0 0 var(--space-4); font-weight: 700; font-size: var(--font-eyebrow--size); letter-spacing: var(--font-eyebrow--letter-spacing); text-transform: uppercase; color: var(--color-ink-muted); }
+  .free-lesson__heading { margin: 0; font-family: var(--font-heading--family); font-weight: 600; font-size: var(--font-hero--size); line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance; }
+  .free-lesson__heading em { font-style: italic; color: var(--color-grape); }
+  .free-lesson__lead { margin-top: var(--space-5); max-width: 34rem; font-size: var(--font-lead--size); line-height: var(--font-lead--line-height); color: var(--color-ink-muted); }
+  .free-lesson__lead p, .free-lesson__item p, .free-lesson__author p, .free-lesson__success p { margin: 0; }
+  .free-lesson__form { margin-top: var(--space-6); max-width: 34rem; }
+  .free-lesson__label { display: block; margin-bottom: var(--space-2); font-weight: 600; }
+  .free-lesson__row { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .free-lesson__input { flex: 1 1 15rem; min-width: 0; min-height: 56px; padding: 0 var(--space-5); font: inherit; font-size: 1rem; color: var(--color-ink); background: var(--color-card); border: var(--stroke-md) solid var(--color-ink-muted); border-radius: var(--radius-full); }
+  .free-lesson__input:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus-ring); outline-offset: var(--focus-ring-offset); }
+  .free-lesson__row .brand-button { flex: 0 0 auto; }
+  .free-lesson__note { margin: var(--space-3) 0 0; font-size: var(--font-small--size); line-height: 1.5; color: var(--color-ink-muted); }
+  .free-lesson__error { margin-top: var(--space-3); color: var(--color-tomato-deep); font-weight: 600; }
+  .free-lesson__error ul { margin: 0; padding: 0; list-style: none; }
+  .free-lesson__success { display: grid; gap: var(--space-4); justify-items: start; padding: var(--space-6); background: var(--color-sun-soft); border-radius: var(--radius-lg); }
+  .free-lesson__success h2 { margin: 0; font-family: var(--font-heading--family); font-size: var(--font-size--h4); }
+  .free-lesson__pages { display: flex; justify-content: center; padding: var(--space-6) var(--space-4); background: var(--color-sky-soft); border-radius: var(--radius-lg); }
+  .free-lesson__page { width: 52%; max-width: 330px; height: auto; background: #fff; border-radius: var(--radius-image); box-shadow: var(--shadow-lg); }
+  .free-lesson__page--back { margin-top: 0; margin-bottom: 12%; }
+  .free-lesson__page--front { margin-left: -9%; margin-top: 12%; position: relative; }
+  .free-lesson__inside { margin-top: clamp(3rem, 6vw, 5rem); padding-top: var(--space-7); border-top: var(--stroke-sm) solid var(--color-line-strong); }
+  .free-lesson__subheading { margin: 0 0 var(--space-6); font-family: var(--font-heading--family); font-size: var(--font-size--h3); }
+  .free-lesson__list { display: grid; gap: var(--space-6); margin: 0; padding: 0; list-style: none; }
+  .free-lesson__item h3 { margin: 0 0 var(--space-2); font-family: var(--font-heading--family); font-size: 1.25rem; }
+  .free-lesson__item { color: var(--color-ink-muted); }
+  .free-lesson__item h3 { color: var(--color-ink); }
+  .free-lesson__author { margin-top: var(--space-7); max-width: 46rem; font-family: var(--font-heading--family); font-size: var(--font-note--size); line-height: 1.45; }
+  @media screen and (min-width: 900px) {
+    .free-lesson__top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); }
+    .free-lesson__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-7); }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Free lesson sign-up",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Free printable lesson" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Try Lesson One <em>tonight</em>" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Print it, sit down together and follow the words on the page.</p>" },
+    { "type": "header", "content": "Form" },
+    { "type": "text", "id": "email_label", "label": "Email label", "default": "Your email address" },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "Send me Lesson One" },
+    { "type": "text", "id": "note", "label": "Small print", "default": "We'll also email you tips on teaching reading at home. Unsubscribe any time." },
+    { "type": "text", "id": "tags", "label": "Customer tags", "info": "Used to start the delivery email.", "default": "newsletter, free-lesson-one" },
+    { "type": "header", "content": "After sign-up" },
+    { "type": "text", "id": "success_heading", "label": "Heading", "default": "Lesson One is ready" },
+    { "type": "richtext", "id": "success_text", "label": "Text", "default": "<p>Print it, find a quiet spot and start with one page.</p>" },
+    { "type": "text", "id": "download_label", "label": "Download button", "default": "Download Lesson One" },
+    { "type": "url", "id": "pdf_url", "label": "PDF link" },
+    { "type": "header", "content": "Sample pages" },
+    { "type": "image_picker", "id": "image_back", "label": "Back page" },
+    { "type": "text", "id": "image_back_alt", "label": "Back page description" },
+    { "type": "image_picker", "id": "image_front", "label": "Front page" },
+    { "type": "text", "id": "image_front_alt", "label": "Front page description" },
+    { "type": "header", "content": "What's inside" },
+    { "type": "text", "id": "inside_heading", "label": "Heading", "default": "What's inside" },
+    { "type": "richtext", "id": "author_text", "label": "Closing line" }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "The whole first lesson" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Describe what families get.</p>" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [{ "name": "Free lesson sign-up", "blocks": [{ "type": "item" }, { "type": "item" }, { "type": "item" }] }]
+}
+{% endschema %}

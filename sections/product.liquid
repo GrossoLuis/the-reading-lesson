@@ -801,7 +801,7 @@
                 target="_blank"
                 rel="noopener"
               >
-                <span>{{ s.amazon_label | default: 'Buy with Amazon' }}</span>
+                <span>{{ product.metafields.custom.amazon_label.value | default: s.amazon_label | default: 'Buy with Amazon' }}</span>
                 <span class="visually-hidden">(opens in a new tab)</span>
               </a>
             {%- endif -%}
