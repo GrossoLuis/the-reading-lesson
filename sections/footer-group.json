@@ -45,7 +45,7 @@
         "contact"
       ],
       "settings": {
-        "show_newsletter": true,
+        "show_newsletter": false,
         "newsletter_eyebrow": "Join our newsletter!",
         "newsletter_heading": "Great educational resources, <em>straight to your inbox.</em>",
         "newsletter_text": "<p>We send free downloads, recommendations, coupons, and more to you once per month.</p>",

@@ -14,6 +14,13 @@
     "announcement_bar": {
       "type": "announcement-bar",
       "blocks": {
+        "message_newyear": {
+          "type": "message",
+          "settings": {
+            "text": "New Year's goal: teach your child to read. Start free",
+            "link": "shopify://pages/free-lesson"
+          }
+        },
         "message_shipping": {
           "type": "message",
           "settings": {
@@ -37,6 +44,7 @@
         }
       },
       "block_order": [
+        "message_newyear",
         "message_shipping",
         "message_gift",
         "message_returns"

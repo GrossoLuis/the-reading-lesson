@@ -19,9 +19,10 @@
       "block_order": ["lesson", "writing", "certificate"],
       "settings": {
         "eyebrow": "Free printable lesson",
-        "heading": "Try Lesson One <em>tonight</em>",
-        "text": "<p>Start with five letters and work up to your child's very first story, one page at a time.</p>",
+        "heading": "Make 2027 the year they <em>learn to read</em>",
+        "text": "<p>Lesson One is free to print. Start with five letters and work up to your child's very first story, one page at a time.</p>",
         "tags": "newsletter, free-lesson-one",
+        "note": "We'll send Lesson One right away, then one or two short emails to see how it's going. Unsubscribe any time.",
         "pdf_url": "https://cdn.shopify.com/s/files/1/0842/7385/6740/files/reading-lesson-one-free-sample.pdf",
         "image_back": "shopify://shop_images/method-sounds.png",
         "image_back_alt": "Lesson One page showing the letters c, o, s, a and t beside animal pictures",
