@@ -1,0 +1,82 @@
+{%- comment -%}
+  Free printables: a heading and one card for each free download. Every card links to its own sign-up page.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="free-printables" aria-labelledby="FreePrintables-{{ section.id }}">
+  <header class="free-printables__header">
+    {%- if s.eyebrow != blank -%}<p class="free-printables__eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+    <h1 class="free-printables__heading" id="FreePrintables-{{ section.id }}">{{ s.heading }}</h1>
+    {%- if s.text != blank -%}<div class="free-printables__lead">{{ s.text }}</div>{%- endif -%}
+  </header>
+  <ul class="free-printables__list" role="list">
+    {%- for block in section.blocks -%}
+      {%- assign b = block.settings -%}
+      <li class="free-printables__card free-printables__card--{{ b.color }}" {{ block.shopify_attributes }}>
+        <div class="free-printables__media">
+          {%- if b.image != blank -%}
+            {{ b.image | image_url: width: 700 | image_tag: class: 'free-printables__image', sizes: '(min-width: 900px) 22vw, 60vw', alt: b.image_alt }}
+          {%- endif -%}
+        </div>
+        <div class="free-printables__body">
+          {%- if b.label != blank -%}<p class="free-printables__label">{{ b.label }}</p>{%- endif -%}
+          <h2 class="free-printables__title">{{ b.title }}</h2>
+          <div class="free-printables__text">{{ b.text }}</div>
+          {%- if b.link != blank -%}
+            <a class="brand-button brand-button--primary" href="{{ b.link }}"><span>{{ b.button }}</span></a>
+          {%- endif -%}
+        </div>
+      </li>
+    {%- endfor -%}
+  </ul>
+</section>
+<style>
+  .free-printables { max-width: 1360px; margin-inline: auto; padding: clamp(1.5rem, 4vw, 4rem) clamp(1rem, 3vw, 2.5rem) clamp(3rem, 6vw, 5rem); color: var(--color-ink); }
+  .free-printables__header { max-width: 46rem; }
+  .free-printables__eyebrow { margin: 0 0 var(--space-4); font-weight: 700; font-size: var(--font-eyebrow--size); letter-spacing: var(--font-eyebrow--letter-spacing); text-transform: uppercase; color: var(--color-ink-muted); }
+  .free-printables__heading { margin: 0; font-family: var(--font-heading--family); font-weight: 600; font-size: var(--font-hero--size); line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance; }
+  .free-printables__heading em { font-style: italic; color: var(--color-grape); }
+  .free-printables__lead { margin-top: var(--space-5); font-size: var(--font-lead--size); line-height: var(--font-lead--line-height); color: var(--color-ink-muted); }
+  .free-printables__lead p, .free-printables__text p { margin: 0; }
+  .free-printables__list { display: grid; gap: var(--space-7); margin: clamp(2rem, 4vw, 3.5rem) 0 0; padding: 0; list-style: none; }
+  .free-printables__card { display: flex; flex-direction: column; gap: var(--space-5); }
+  .free-printables__media { display: flex; align-items: center; justify-content: center; aspect-ratio: 1 / 1; padding: var(--space-6); border-radius: var(--radius-lg); background: var(--color-sky-soft); }
+  .free-printables__card--sun .free-printables__media { background: var(--color-sun-soft); }
+  .free-printables__card--leaf .free-printables__media { background: var(--color-leaf-soft, var(--color-sky-soft)); }
+  .free-printables__media { position: relative; }
+  .free-printables__image { position: absolute; inset: var(--space-6); width: calc(100% - 2 * var(--space-6)); height: calc(100% - 2 * var(--space-6)); object-fit: contain; }
+  .free-printables__body { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); flex: 1; }
+  .free-printables__label { margin: 0; font-size: var(--font-small--size); font-weight: 600; color: var(--color-ink-muted); }
+  .free-printables__title { margin: 0; font-family: var(--font-heading--family); font-size: 1.5rem; line-height: 1.2; }
+  .free-printables__text { color: var(--color-ink-muted); }
+  .free-printables__body .brand-button { margin-top: auto; }
+  @media screen and (min-width: 900px) { .free-printables__list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+</style>
+{% schema %}
+{
+  "name": "Free printables",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Free printables" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Free pages to <em>print at home</em>" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Pick one and print it tonight.</p>" }
+  ],
+  "blocks": [
+    {
+      "type": "printable",
+      "name": "Printable",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "image_alt", "label": "Image description" },
+        { "type": "select", "id": "color", "label": "Color", "default": "sky", "options": [{ "value": "sky", "label": "Sky" }, { "value": "sun", "label": "Sun" }, { "value": "leaf", "label": "Leaf" }] },
+        { "type": "text", "id": "label", "label": "Ages", "default": "Ages 3 to 8" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Free printable" },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Describe what families get.</p>" },
+        { "type": "text", "id": "button", "label": "Button", "default": "Get it free" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "max_blocks": 9,
+  "presets": [{ "name": "Free printables", "blocks": [{ "type": "printable" }, { "type": "printable" }, { "type": "printable" }] }]
+}
+{% endschema %}

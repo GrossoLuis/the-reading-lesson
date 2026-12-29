@@ -1,0 +1,28 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "free-printables",
+      "blocks": {
+        "reading": { "type": "printable", "settings": { "image": "shopify://shop_images/method-story.png", "image_alt": "Lesson One page with a drawing of a cat and the story: cat, a cat, a cat sat", "color": "sky", "label": "Ages 3 to 8", "title": "A whole first reading lesson", "text": "<p>Five letter sounds, first words and a tiny story your child reads alone.</p>", "button": "Get Lesson One", "link": "/pages/free-lesson" } },
+        "writing": { "type": "printable", "settings": { "image": "shopify://shop_images/61pwrSWa3RL._SL1000.avif", "image_alt": "The ABC Writing Lesson cover, with animals and the letters A, B and C to trace", "color": "sun", "label": "Ages 3 to 6", "title": "A, B and C tracing pages", "text": "<p>Twelve pages of letters and animals to trace and color.</p>", "button": "Get the tracing pages", "link": "/pages/free-writing-pages" } },
+        "math": { "type": "printable", "settings": { "image": "shopify://shop_images/7121qSqt_rL._AC_UF1000_1000_QL80.jpg", "image_alt": "The Verbal Math Lesson, Book 1 cover, ages 5 to 7", "color": "leaf", "label": "Ages 5 to 7", "title": "Two math lessons, no pencil", "text": "<p>You read the problems out loud and your child solves them in their head.</p>", "button": "Get the math lessons", "link": "/pages/free-math-lessons" } }
+      },
+      "block_order": ["reading", "writing", "math"],
+      "settings": {
+        "eyebrow": "Free printables",
+        "heading": "Reading, writing and math, <em>free to print</em>",
+        "text": "<p>Real lessons from our books, so you can try them at home before you buy anything.</p>"
+      }
+    }
+  },
+  "order": ["main"]
+}

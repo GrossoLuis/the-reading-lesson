@@ -1,0 +1,42 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "free-lesson",
+      "blocks": {
+        "letters": { "type": "item", "settings": { "title": "Four pages for each letter", "text": "<p>Big letters to trace first, then smaller ones, then space to write them alone.</p>" } },
+        "pictures": { "type": "item", "settings": { "title": "Pictures to trace and color", "text": "<p>An alligator, a butterfly and a cat. Good practice for small hands.</p>" } },
+        "tips": { "type": "item", "settings": { "title": "A page of tips for you", "text": "<p>Which pencil to use, where to start and when not to worry about neatness.</p>" } }
+      },
+      "block_order": ["letters", "pictures", "tips"],
+      "settings": {
+        "eyebrow": "Free printable tracing pages",
+        "heading": "Free A, B and C <em>tracing pages</em>",
+        "text": "<p>Twelve letter tracing pages for ages 3 to 6, from The ABC Writing Lesson. All you need is a pencil or a crayon.</p>",
+        "email_label": "Your email address",
+        "button_label": "Get the free pages",
+        "tags": "newsletter, free-abc-writing",
+        "note": "Your pages are ready to download right away. We'll send an email now and then. Unsubscribe any time.",
+        "success_heading": "Your tracing pages are ready",
+        "success_text": "<p>Print them, find a crayon and start with the alligator.</p>",
+        "download_label": "Download the tracing pages",
+        "pdf_url": "https://cdn.shopify.com/s/files/1/0842/7385/6740/files/abc-writing-free-sample.pdf",
+        "image_back": "shopify://shop_images/hoqb6ay0xs3tlwikiaoi.jpg",
+        "image_back_alt": "A tracing page from The ABC Writing Lesson",
+        "image_front": "shopify://shop_images/61pwrSWa3RL._SL1000.avif",
+        "image_front_alt": "The ABC Writing Lesson cover, with animals and the letters A, B and C to trace",
+        "inside_heading": "What's inside",
+        "author_text": "<p>From the family that publishes The Reading Lesson. Free to print and share with other families.</p>"
+      }
+    }
+  },
+  "order": ["main"]
+}

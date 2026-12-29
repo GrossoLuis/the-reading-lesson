@@ -1,0 +1,42 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "free-lesson",
+      "blocks": {
+        "lessons": { "type": "item", "settings": { "title": "Two full lessons", "text": "<p>Adding zero, then counting and simple addition, straight from Book 1.</p>" } },
+        "problems": { "type": "item", "settings": { "title": "35 word problems", "text": "<p>Cookies, marbles, soccer goals and one actress with 101 dresses. The answers are on the page.</p>" } },
+        "ready": { "type": "item", "settings": { "title": "A quick readiness check", "text": "<p>How to tell if your child is ready, and what to do first if they aren't yet.</p>" } }
+      },
+      "block_order": ["lessons", "problems", "ready"],
+      "settings": {
+        "eyebrow": "Free printable math lessons",
+        "heading": "Two math lessons, <em>no pencil needed</em>",
+        "text": "<p>You read each problem out loud and your child works it out in their head. For ages 5 to 7, at the table, in the car or in line at the store.</p>",
+        "email_label": "Your email address",
+        "button_label": "Get the free lessons",
+        "tags": "newsletter, free-verbal-math",
+        "note": "Your lessons are ready to download right away. We'll send an email now and then. Unsubscribe any time.",
+        "success_heading": "Your math lessons are ready",
+        "success_text": "<p>Print them or read them from your phone. Your child doesn't need to see the page.</p>",
+        "download_label": "Download the math lessons",
+        "pdf_url": "https://cdn.shopify.com/s/files/1/0842/7385/6740/files/verbal-math-free-sample.pdf",
+        "image_back": "shopify://shop_images/Screenshot_2026-09-15_at_2.29.17_PM.png",
+        "image_back_alt": "A page of read-aloud problems from The Verbal Math Lesson, Book 1",
+        "image_front": "shopify://shop_images/7121qSqt_rL._AC_UF1000_1000_QL80.jpg",
+        "image_front_alt": "The Verbal Math Lesson, Book 1 cover, ages 5 to 7",
+        "inside_heading": "What's inside",
+        "author_text": "<p>From the family that publishes The Reading Lesson. Free to print and share with other families.</p>"
+      }
+    }
+  },
+  "order": ["main"]
+}
