@@ -1,0 +1,64 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "free-lesson",
+      "blocks": {
+        "stars": {
+          "type": "item",
+          "settings": {
+            "title": "20 big stars",
+            "text": "<p>One for each lesson in The Reading Lesson. Your child colors a star, or covers it with a sticker, once they know its sounds.</p>"
+          }
+        },
+        "sounds": {
+          "type": "item",
+          "settings": {
+            "title": "The sounds, in order",
+            "text": "<p>It starts with c, o, s, a and t, and finishes with c, g and ph. Hang it up and you can see what comes next.</p>"
+          }
+        },
+        "celebrate": {
+          "type": "item",
+          "settings": {
+            "title": "A line for the reward",
+            "text": "<p>Decide together how you'll celebrate when every star is colored in.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "stars",
+        "sounds",
+        "celebrate"
+      ],
+      "settings": {
+        "eyebrow": "Free printable reading chart",
+        "heading": "A star for every <em>new set of sounds</em>",
+        "text": "<p>Is teaching your child to read one of your goals for the new year? Print this one-page chart and hang it on the fridge. Go at your child's pace. There are no dates on it, so you can't fall behind.</p>",
+        "email_label": "Your email address",
+        "button_label": "Get the star chart",
+        "tags": "newsletter, free-star-chart",
+        "note": "Your chart is ready to download right away. We'll send an email now and then. Unsubscribe any time.",
+        "success_heading": "Your star chart is ready",
+        "success_text": "<p>It's one page, and it prints fine in black and white.</p>",
+        "download_label": "Download the star chart",
+        "pdf_url": "https://cdn.shopify.com/s/files/1/0842/7385/6740/files/reading-star-chart.pdf",
+        "image_back": "shopify://shop_images/free-star-chart.png",
+        "image_back_alt": "My Reading Stars, a printable chart with 20 stars that each hold a set of letter sounds",
+        "inside_heading": "What's on it",
+        "author_text": "<p>From the family that publishes The Reading Lesson. Free to print and share with other families.</p>"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
