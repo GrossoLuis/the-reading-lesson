@@ -21,26 +21,20 @@
             "text": "Orders of $40 or more ship free."
           }
         },
-        "point_gift": {
-          "type": "point",
-          "settings": {
-            "icon": "gift",
-            "color": "sun",
-            "title": "Free gift wrapping",
-            "text": "Sending a book as a present? We wrap it at no extra cost."
-          }
-        },
         "point_returns": {
           "type": "point",
           "settings": {
             "icon": "returns",
             "color": "leaf",
             "title": "Easy 30-day returns",
-            "text": "Not quite right? Send it back within 30 days."
+            "text": "Not quite right? Send a printed book back within 30 days. PDFs can’t be refunded."
           }
         }
       },
-      "block_order": ["point_free", "point_gift", "point_returns"],
+      "block_order": [
+        "point_free",
+        "point_returns"
+      ],
       "settings": {
         "eyebrow": "The fine print",
         "heading": "Shipping <em>policy</em>",
@@ -55,5 +49,7 @@
       }
     }
   },
-  "order": ["main"]
+  "order": [
+    "main"
+  ]
 }

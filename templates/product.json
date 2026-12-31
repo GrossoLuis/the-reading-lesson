@@ -17,15 +17,7 @@
           "settings": {
             "icon": "truck",
             "title": "Free shipping over $40",
-            "text": "Nationwide, wrapped with care."
-          }
-        },
-        "trust_gift": {
-          "type": "trust",
-          "settings": {
-            "icon": "gift",
-            "title": "Ready to gift",
-            "text": "Add free gift wrapping at checkout."
+            "text": "Nationwide, packed with care."
           }
         },
         "trust_returns": {
@@ -55,7 +47,6 @@
       },
       "block_order": [
         "trust_shipping",
-        "trust_gift",
         "trust_returns",
         "description",
         "shipping"

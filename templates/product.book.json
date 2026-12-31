@@ -17,15 +17,7 @@
           "settings": {
             "icon": "truck",
             "title": "Free shipping over $40",
-            "text": "Nationwide, wrapped with care."
-          }
-        },
-        "trust_gift": {
-          "type": "trust",
-          "settings": {
-            "icon": "gift",
-            "title": "Ready to gift",
-            "text": "Add free gift wrapping at checkout."
+            "text": "Nationwide, packed with care."
           }
         },
         "trust_returns": {
@@ -55,7 +47,6 @@
       },
       "block_order": [
         "trust_shipping",
-        "trust_gift",
         "trust_returns",
         "book_details",
         "shipping"
@@ -227,7 +218,7 @@
           "type": "question",
           "settings": {
             "question": "What if it isn’t the right fit?",
-            "answer": "<p>Send the physical book back within 30 days for a full refund. If you are unsure which book to choose, write to us and we will help.</p>"
+            "answer": "<p>Send the physical book back within 30 days for a full refund. PDFs can’t be refunded. If you are unsure which book to choose, write to us and we will help.</p>"
           }
         }
       },
