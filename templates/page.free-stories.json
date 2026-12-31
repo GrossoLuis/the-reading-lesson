@@ -1,0 +1,58 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "free-lesson",
+      "blocks": {
+        "read": {
+          "type": "item",
+          "settings": {
+            "title": "A story to read",
+            "text": "<p>The first one uses just four words. By the last few, your child is reading about three bears and a spaceship.</p>"
+          }
+        },
+        "trace": {
+          "type": "item",
+          "settings": {
+            "title": "Words to trace",
+            "text": "<p>Every story has a page of its own words to trace, with empty lines to try them alone.</p>"
+          }
+        },
+        "color": {
+          "type": "item",
+          "settings": {
+            "title": "A picture to color",
+            "text": "<p>Under each picture there's room for your child to write or copy a story of their own.</p>"
+          }
+        }
+      },
+      "block_order": ["read", "trace", "color"],
+      "settings": {
+        "eyebrow": "Free printable stories",
+        "heading": "40 first stories <em>your child can read</em>",
+        "text": "<p>Short, funny stories for children who are just starting to read. They begin with a few small words, like cat, mad and sat, and get a little harder each time. Print one story or all 40.</p>",
+        "email_label": "Your email address",
+        "button_label": "Get the stories",
+        "tags": "newsletter, free-stories",
+        "note": "Your stories are ready to download right away. We'll send an email now and then. Unsubscribe any time.",
+        "success_heading": "Your stories are ready",
+        "success_text": "<p>There are 123 pages, so you may want to print one story at a time. Page 2 lists the page numbers for each story.</p>",
+        "download_label": "Download the 40 stories",
+        "pdf_url": "https://cdn.shopify.com/s/files/1/0842/7385/6740/files/40-first-stories.pdf",
+        "image_back": "shopify://shop_images/40-first-stories.png",
+        "image_back_alt": "Cover of 40 First Stories to Read, Trace and Color, with a dog, a cat and a mouse sitting together",
+        "inside_heading": "Every story comes with",
+        "author_text": "<p>From the family that publishes The Reading Lesson. The stories follow the same order as the lessons in the book. Free to print and share with other families.</p>"
+      }
+    }
+  },
+  "order": ["main"]
+}

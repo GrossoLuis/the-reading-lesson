@@ -560,26 +560,34 @@
 
           {%- if s.show_excerpt and product.description != blank -%}
             {%- comment -%}
-              A space before each closing tag keeps a heading from running into the next paragraph.
-              A description longer than the excerpt gets a "See more" toggle that reveals the
-              whole text in place (product-page.js).
+              The short line is the first paragraph, without a bold title in front of it.
+              "See more" swaps it for the whole description with its paragraphs, headings and lists (product-page.js).
             {%- endcomment -%}
             {%- liquid
-              assign excerpt_full = product.description | replace: '</', ' </' | replace: '<br', ' <br' | strip_html | strip_newlines | strip
-              assign excerpt_short = excerpt_full | truncatewords: s.excerpt_words, ''
+              assign excerpt_html = product.description
+              assign excerpt_first = excerpt_html | split: '</p>' | first
+              if excerpt_first contains '<strong>' and excerpt_first contains '<br>'
+                assign excerpt_title = excerpt_first | split: '<br>' | first | append: '<br>'
+                assign excerpt_html = excerpt_html | remove_first: excerpt_title | prepend: '<p>'
+                assign excerpt_first = excerpt_first | remove_first: excerpt_title
+              endif
+              assign excerpt_short = excerpt_first | strip_html | strip_newlines | strip
+              assign excerpt_full_text = excerpt_html | strip_html | strip_newlines | strip
             -%}
-            {%- if excerpt_short.size < excerpt_full.size -%}
-              <p
-                class="pdp__excerpt text-lead"
+            {%- if excerpt_short.size < excerpt_full_text.size -%}
+              <div
+                class="pdp__excerpt"
                 data-excerpt
               >
-                <span data-excerpt-short>{{ excerpt_short | strip }}… </span>
-                <span
+                <span class="text-lead" data-excerpt-short>{{ excerpt_short }} </span>
+                <div
                   id="PdpExcerptFull-{{ section.id }}"
+                  class="pdp__rte pdp__excerpt-full"
                   data-excerpt-full
                   hidden
-                  >{{ excerpt_full }}
-                </span>
+                >
+                  {{ excerpt_html }}
+                </div>
                 <button
                   type="button"
                   class="pdp__excerpt-toggle"
@@ -591,9 +599,9 @@
                 >
                   See more
                 </button>
-              </p>
+              </div>
             {%- else -%}
-              <p class="pdp__excerpt text-lead">{{ excerpt_full }}</p>
+              <p class="pdp__excerpt text-lead">{{ excerpt_full_text }}</p>
             {%- endif -%}
           {%- endif -%}
 
@@ -1461,6 +1469,24 @@
 
   .pdp__excerpt [hidden] {
     display: none;
+  }
+
+  .pdp__excerpt-full {
+    margin-bottom: var(--space-3);
+    line-height: 1.6;
+  }
+
+  .pdp__excerpt-full p:has(> strong:only-child) {
+    margin-top: var(--space-5);
+    color: var(--color-ink);
+  }
+
+  .pdp__excerpt-full li {
+    margin-bottom: var(--space-2);
+  }
+
+  .pdp__excerpt-full strong {
+    color: var(--color-ink);
   }
 
   .pdp__excerpt-toggle {
