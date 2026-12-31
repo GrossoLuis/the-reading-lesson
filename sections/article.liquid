@@ -1,0 +1,93 @@
+{%- comment -%}
+  Article page: breadcrumb, title, date, the article itself, then a card with the free first lesson and the book.
+  Adds BlogPosting data for search engines.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+<article class="article">
+  <nav class="article__breadcrumbs" aria-label="Breadcrumb">
+    <a href="{{ routes.root_url }}">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="{{ blog.url }}">{{ blog.title }}</a>
+  </nav>
+  <header class="article__header">
+    <h1 class="article__title">{{ article.title }}</h1>
+    <p class="article__meta">
+      By {{ article.author }} · Updated {{ article.updated_at | time_tag: '%B %-d, %Y' }}
+    </p>
+  </header>
+  {%- if article.image -%}
+    {{ article.image | image_url: width: 1600 | image_tag: class: 'article__image', sizes: '(min-width: 800px) 760px, 100vw', loading: 'eager', alt: article.image.alt }}
+  {%- endif -%}
+  <div class="article__body">{{ article.content }}</div>
+  {%- if s.cta_heading != blank -%}
+    <aside class="article__cta">
+      <h2>{{ s.cta_heading }}</h2>
+      <div>{{ s.cta_text }}</div>
+      <div class="article__buttons">
+        {%- if s.primary_url != blank -%}
+          <a class="brand-button brand-button--primary" href="{{ s.primary_url }}"><span>{{ s.primary_label }}</span></a>
+        {%- endif -%}
+        {%- if s.secondary_url != blank -%}
+          <a class="article__link" href="{{ s.secondary_url }}">{{ s.secondary_label }}</a>
+        {%- endif -%}
+      </div>
+    </aside>
+  {%- endif -%}
+</article>
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": {{ article.title | json }},
+    "description": {{ article.metafields.global.description_tag.value | default: article.excerpt_or_content | strip_html | strip_newlines | truncate: 300 | json }},
+    "mainEntityOfPage": {{ request.origin | append: article.url | json }},
+    {%- if article.image -%}
+      "image": {{ article.image | image_url: width: 1200 | prepend: 'https:' | json }},
+    {%- endif -%}
+    "datePublished": {{ article.published_at | date: '%Y-%m-%d' | json }},
+    "dateModified": {{ article.updated_at | date: '%Y-%m-%d' | json }},
+    "author": { "@type": "Organization", "name": {{ article.author | json }} },
+    "publisher": { "@type": "Organization", "name": {{ shop.name | json }}, "url": {{ request.origin | json }} }
+  }
+</script>
+<style>
+  .article { max-width: 760px; margin-inline: auto; padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 3vw, 2rem) clamp(3rem, 6vw, 5rem); color: var(--color-ink); }
+  .article__breadcrumbs { display: flex; flex-wrap: wrap; gap: var(--space-2); font-size: var(--font-small--size); color: var(--color-ink-muted); }
+  .article__breadcrumbs a { color: inherit; }
+  .article__header { margin: var(--space-6) 0; }
+  .article__title { margin: 0; font-family: var(--font-heading--family); font-weight: 600; font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; }
+  .article__meta { margin: var(--space-4) 0 0; font-size: var(--font-small--size); color: var(--color-ink-muted); }
+  .article__image { display: block; width: 100%; height: auto; margin-bottom: var(--space-6); border-radius: var(--radius-lg); }
+  .article__body { font-size: 1.125rem; line-height: 1.7; }
+  .article__body > :first-child { margin-top: 0; }
+  .article__body :is(p, ul, ol, table) { margin: 0 0 var(--space-5); }
+  .article__body :is(h2, h3) { margin: var(--space-7) 0 var(--space-3); font-family: var(--font-heading--family); line-height: 1.2; }
+  .article__body h2 { font-size: 1.75rem; }
+  .article__body h3 { font-size: 1.35rem; }
+  .article__body li { margin-bottom: var(--space-2); }
+  .article__body a { color: var(--color-link); }
+  .article__body img { max-width: 100%; height: auto; border-radius: var(--radius-image); }
+  .article__body .table-wrap { overflow-x: auto; margin-bottom: var(--space-5); }
+  .article__body table { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.45; }
+  .article__body :is(th, td) { padding: var(--space-3); text-align: left; vertical-align: top; border-bottom: 1px solid var(--color-line-strong); }
+  .article__body thead th { background: var(--color-paper-deep); }
+  .article__cta { margin-top: var(--space-7); padding: var(--space-6); background: var(--color-sun-soft); border-radius: var(--radius-lg); }
+  .article__cta h2 { margin: 0 0 var(--space-3); font-family: var(--font-heading--family); font-size: 1.5rem; }
+  .article__cta p { margin: 0; }
+  .article__buttons { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-5); margin-top: var(--space-5); }
+  .article__link { font-weight: 700; color: var(--color-ink); text-underline-offset: 0.2em; }
+</style>
+{% schema %}
+{
+  "name": "Article",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "cta_heading", "label": "Card heading", "default": "Try the first lesson free" },
+    { "type": "richtext", "id": "cta_text", "label": "Card text", "default": "<p>Print Lesson One and see how your child does.</p>" },
+    { "type": "text", "id": "primary_label", "label": "Button", "default": "Get Lesson One" },
+    { "type": "url", "id": "primary_url", "label": "Button link" },
+    { "type": "text", "id": "secondary_label", "label": "Second link", "default": "See The Reading Lesson" },
+    { "type": "url", "id": "secondary_url", "label": "Second link address" }
+  ]
+}
+{% endschema %}

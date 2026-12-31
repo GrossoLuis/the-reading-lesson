@@ -63,7 +63,7 @@
       "settings": {
         "image_fit": "contain",
         "show_breadcrumbs": true,
-        "eyebrow_source": "collection",
+        "eyebrow_source": "none",
         "price_note": "Shipping calculated at checkout.",
         "show_excerpt": true,
         "excerpt_words": 30,

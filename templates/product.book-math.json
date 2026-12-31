@@ -1,0 +1,182 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "product",
+      "blocks": {
+        "trust_shipping": {
+          "type": "trust",
+          "settings": {
+            "icon": "truck",
+            "title": "Free shipping over $40",
+            "text": "Nationwide, wrapped with care."
+          }
+        },
+        "trust_gift": {
+          "type": "trust",
+          "settings": {
+            "icon": "gift",
+            "title": "Ready to gift",
+            "text": "Add free gift wrapping at checkout."
+          }
+        },
+        "trust_returns": {
+          "type": "trust",
+          "settings": {
+            "icon": "returns",
+            "title": "Easy 30-day returns",
+            "text": "If it's not the right book, send it back."
+          }
+        },
+        "book_details": {
+          "type": "book_details",
+          "settings": {
+            "title": "Book details",
+            "open": false
+          }
+        },
+        "shipping": {
+          "type": "collapsible",
+          "settings": {
+            "title": "Shipping & returns",
+            "content": "<p>Orders ship in 1–2 business days. Shipping is free on orders over $40.</p><p>Not the right fit? Return it within 30 days for a full refund.</p>",
+            "page": "",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "trust_shipping",
+        "trust_gift",
+        "trust_returns",
+        "book_details",
+        "shipping"
+      ],
+      "settings": {
+        "image_fit": "contain",
+        "show_breadcrumbs": true,
+        "eyebrow_source": "none",
+        "price_note": "Shipping calculated at checkout.",
+        "show_excerpt": true,
+        "excerpt_words": 30,
+        "show_quantity": true,
+        "show_dynamic_checkout": true,
+        "stock_note": "Ships in 1–2 business days",
+        "low_stock_threshold": 5,
+        "show_sticky_cart": true,
+        "show_book_meta": true,
+        "structured_data": "book"
+      }
+    },
+    "love": {
+      "type": "book-love",
+      "settings": {
+        "eyebrow": "From our shelf",
+        "heading": "Why we <em>love</em> it",
+        "signature": "The Reading Lesson team",
+        "surface": "paper"
+      }
+    },
+    "look_inside": {
+      "type": "book-look-inside",
+      "settings": {
+        "eyebrow": "Sample pages",
+        "heading": "Take a <em>look</em> inside",
+        "text": "Turn a few pages before it arrives at your door. Click any page to read it full screen.",
+        "surface": "paper-deep"
+      }
+    },
+    "faq": {
+      "type": "book-faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Which math book should my child start with?",
+            "answer": "<p>Kindy Math covers counting and first sums. Verbal Math Book 1 is for ages 5 to 7, Book 2 for ages 7 to 8, and Book 3 for ages 8 to 10. After those come Fractions, then Percents. If your child is between two books, start with the easier one.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Does my child have to write anything?",
+            "answer": "<p>Not with Verbal Math. You read each problem out loud, and your child solves it in their head. Kindy Math is the exception, because it also teaches children to write numbers.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "How long should we spend each day?",
+            "answer": "<p>About ten minutes is plenty for Verbal Math. With Kindy Math, do three pages a day or fewer.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Do I need to be good at math?",
+            "answer": "<p>No. You read the problems out loud and listen to the answers. Because your child is working with you, you can hear right away when something is not clear.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "Printed book or PDF?",
+            "answer": "<p>Verbal Math Books 1, 2 and 3 come either way. Kindy Math, Fractions, Percents and the full Verbal Math set are printable PDFs.</p>"
+          }
+        },
+        "q6": {
+          "type": "question",
+          "settings": {
+            "question": "What if it is not the right fit?",
+            "answer": "<p>Send a printed book back within 30 days for a full refund. If you are not sure which book to choose, write to us and we will help.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6"
+      ],
+      "settings": {
+        "eyebrow": "Before you start",
+        "heading": "Questions <em>parents</em> ask",
+        "text": "What families ask before they pick a math book.",
+        "open_first": true,
+        "help_heading": "Still not sure?",
+        "help_text": "Tell us about your child and we’ll help you pick the right book.",
+        "help_label": "Write to us",
+        "help_url": "/pages/contact",
+        "structured_data": true,
+        "surface": "paper"
+      }
+    },
+    "recs_related": {
+      "type": "book-recommendations",
+      "settings": {
+        "source": "related",
+        "eyebrow": "",
+        "heading": "You may also like",
+        "limit": 4,
+        "surface": "paper"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "love",
+    "look_inside",
+    "faq",
+    "recs_related"
+  ]
+}
