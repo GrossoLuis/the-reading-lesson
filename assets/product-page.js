@@ -352,6 +352,10 @@ class ProductPage extends HTMLElement {
       return;
     }
 
+    const ships = variant.requires_shipping !== false;
+    this.querySelectorAll('[data-ships]').forEach((el) => (el.hidden = !ships));
+    this.querySelectorAll('[data-pdf]').forEach((el) => (el.hidden = ships));
+
     const prices = this.querySelectorAll('[data-price-current]');
     const compare = this.querySelector('[data-price-compare]');
     const badge = this.querySelector('[data-price-badge]');

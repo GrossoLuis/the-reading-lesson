@@ -44,6 +44,7 @@
 {%- liquid
   assign s = section.settings
   assign current_variant = product.selected_or_first_available_variant
+  assign ships = current_variant.requires_shipping
   assign media_count = product.media.size
   assign has_only_default_variant = product.has_only_default_variant
 
@@ -555,7 +556,8 @@
           </div>
 
           {%- if s.price_note != blank -%}
-            <p class="pdp__price-note text-small">{{ s.price_note }}</p>
+            <p class="pdp__price-note text-small" data-ships {% unless ships %}hidden{% endunless %}>{{ s.price_note }}</p>
+            <p class="pdp__price-note text-small" data-pdf {% if ships %}hidden{% endif %}>{{ s.pdf_price_note }}</p>
           {%- endif -%}
 
           {%- if s.show_excerpt and product.description != blank -%}
@@ -849,11 +851,13 @@
               {%- endcase -%}
             </span>
             {%- if s.stock_note != blank -%}
-              <span class="pdp__stock-note">· {{ s.stock_note }}</span>
+              <span class="pdp__stock-note" data-ships {% unless ships %}hidden{% endunless %}>· {{ s.stock_note }}</span>
+              <span class="pdp__stock-note" data-pdf {% if ships %}hidden{% endif %}>· {{ s.pdf_stock_note }}</span>
             {%- endif -%}
           </p>
 
           {%- if trust_items.size > 0 -%}
+            <div data-ships {% unless ships %}hidden{% endunless %}>
             <ul
               class="pdp__trust"
               role="list"
@@ -873,6 +877,7 @@
                 </li>
               {%- endfor -%}
             </ul>
+            </div>
           {%- endif -%}
 
           {%- if description_blocks.size > 0 or accordions.size > 0 or book_detail_blocks.size > 0 -%}
@@ -916,6 +921,12 @@
                     {%- if block.settings.content != blank or block.settings.page != blank -%}
                       <details
                         class="pdp__accordion"
+                        {% if block.settings.title contains 'Shipping' %}
+                          data-ships
+                          {% unless ships %}
+                            hidden
+                          {% endunless %}
+                        {% endif %}
                         {% if block.settings.open %}
                           open
                         {% endif %}
@@ -1064,6 +1075,7 @@
           "compare_at_price": {{ variant.compare_at_price | default: 0 }},
           "inventory_tracked": {% if variant.inventory_management == 'shopify' %}true{% else %}false{% endif %},
           "inventory_quantity": {{ variant.inventory_quantity | default: 0 }},
+          "requires_shipping": {{ variant.requires_shipping | json }},
           "title": {{ variant.title | json }},
           "featured_media_id": {{ variant.featured_media.id | default: 'null' }}
         }{% unless forloop.last %},{% endunless %}
@@ -1081,6 +1093,11 @@
 {%- endif -%}
 
 {% stylesheet %}
+  .pdp__info [data-ships][hidden],
+  .pdp__info [data-pdf][hidden] {
+    display: none;
+  }
+
   .pdp {
     --pdp-sticky-top: calc(var(--sticky-header-offset, 0px) + var(--space-5));
 
@@ -2661,6 +2678,18 @@
         { "value": "collection", "label": "Collection" }
       ],
       "default": "collection"
+    },
+    {
+      "type": "text",
+      "id": "pdf_price_note",
+      "label": "Note under the price for PDFs",
+      "default": "Printable PDF. Nothing is mailed."
+    },
+    {
+      "type": "text",
+      "id": "pdf_stock_note",
+      "label": "Stock note for PDFs",
+      "default": "Download after you order"
     },
     {
       "type": "text",

@@ -28,13 +28,6 @@
             "link": ""
           }
         },
-        "message_gift": {
-          "type": "message",
-          "settings": {
-            "text": "Free gift wrapping",
-            "link": ""
-          }
-        },
         "message_returns": {
           "type": "message",
           "settings": {
@@ -46,7 +39,6 @@
       "block_order": [
         "message_newyear",
         "message_shipping",
-        "message_gift",
         "message_returns"
       ],
       "settings": {
